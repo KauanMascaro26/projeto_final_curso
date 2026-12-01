@@ -112,8 +112,7 @@ def _match_waste(candidate: str, ordered_wastes: list[dict]) -> dict | None:
         "smartphone": {"celular", "eletronico", "eletroeletronico"},
         "notebook": {"computador", "eletronico", "eletroeletronico"},
         "computador": {"notebook", "eletronico", "eletroeletronico"},
-        "pilha": {"bateria"},
-        "bateria": {"pilha"},
+        # Pilhas comuns e baterias de celular não são equivalentes.
         "papelao": {"papel"},
         "oleo": {"cozinha"},
     }
@@ -221,9 +220,32 @@ def _get_disposal_context(message: str, history: list[ChatTurn], latitude: float
             # Primeiro tenta identificar o resíduo citado na mensagem atual.
             matched = _match_waste(message, ordered_wastes)
 
+            # Uma referência explícita a outro material impede herdar o resíduo
+            # anterior, mesmo quando a frase começa com "e esse/essa".
+            normalized_message = _normalize_waste_name(message)
+            explicit_material_terms = {
+                "bateria", "pilha", "celular", "smartphone", "telefone",
+                "oleo", "garrafa", "papelao", "papel", "plastico", "vidro",
+                "lata", "metal", "eletronico", "eletronica", "notebook",
+                "computador", "lampada", "medicamento", "remedio",
+            }
+            explicit_material_terms.update(
+                token
+                for waste in ordered_wastes
+                for token in _normalize_waste_name(waste["nome"]).split()
+                if len(token) > 3
+            )
+            mentions_new_material = bool(
+                set(normalized_message.split()).intersection(explicit_material_terms)
+            )
+
             # Só recupera o assunto anterior quando a mensagem atual parece
-            # uma continuação curta. Uma pergunta nova não herda resíduos antigos.
-            if matched is None and _is_contextual_follow_up(message):
+            # uma continuação curta e não apresenta outro material identificável.
+            if (
+                matched is None
+                and _is_contextual_follow_up(message)
+                and not mentions_new_material
+            ):
                 for turn in reversed(history):
                     if turn.role != "user":
                         continue
