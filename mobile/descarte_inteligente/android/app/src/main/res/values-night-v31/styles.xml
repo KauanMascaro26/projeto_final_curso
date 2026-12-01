@@ -4,7 +4,6 @@
         <item name="android:windowSplashScreenBackground">#F5FAF7</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_tree</item>
         <item name="android:windowSplashScreenAnimationDuration">500</item>
-        <item name="android:postSplashScreenTheme">@style/NormalTheme</item>
     </style>
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">#F5FAF7</item>
