@@ -373,6 +373,56 @@ def chat_with_disposal_assistant(request: ChatRequest):
     )
     location_intent = asks_for_location or is_material_clarification_answer
 
+    # Se a conversa já informou que não existem pontos cadastrados para o
+    # resíduo, não permita que uma resposta curta ("sim", "mostra") reabra
+    # uma oferta impossível de consulta de endereços.
+    affirmative_follow_ups = {
+        "sim", "sim por favor", "pode", "pode mostrar", "mostra",
+        "mostre", "quero", "quero sim", "claro", "isso", "pode ser",
+    }
+    short_follow_up = (
+        len(normalized_message.split()) <= 8
+        and (
+            _is_contextual_follow_up(message)
+            or normalized_message in affirmative_follow_ups
+            or asks_for_location
+        )
+    )
+    if matched_waste is None and short_follow_up:
+        recent_history = request.history[-6:]
+        no_points_notice_index = next(
+            (
+                index for index in range(len(recent_history) - 1, -1, -1)
+                if recent_history[index].role == "assistant"
+                and "nao ha pontos de coleta associados" in _normalize(
+                    recent_history[index].content
+                )
+            ),
+            None,
+        )
+        if no_points_notice_index is not None:
+            for turn in reversed(recent_history[:no_points_notice_index]):
+                if turn.role != "user":
+                    continue
+                previous_waste = _match_waste(
+                    turn.content,
+                    sorted(
+                        context["residuos_cadastrados"],
+                        key=lambda item: len(_normalize_waste_name(item["nome"])),
+                        reverse=True,
+                    ),
+                )
+                if previous_waste is not None:
+                    matched_waste = previous_waste
+                    relevant_points = []
+                    logger.warning(
+                        "CHAT_SEM_PONTOS_MANTIDO: resíduo=%s id=%s; "
+                        "oferta de locais bloqueada após aviso anterior",
+                        matched_waste["nome"],
+                        matched_waste["id"],
+                    )
+                    break
+
     if not matched_waste and location_intent:
         clarification = (
             "Ainda não consegui identificar o material pelo nome informado. "
