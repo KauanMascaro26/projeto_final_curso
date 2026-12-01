@@ -342,253 +342,362 @@ class _HomeScreenState extends State<HomeScreen>
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildAboutHero(),
-              const SizedBox(height: 28),
-              _buildAboutSectionHeading(
-                'Uma cidade mais consciente começa aqui',
-                'O PROJETO',
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 30),
+          children: [
+            Container(
+              padding: const EdgeInsets.fromLTRB(18, 19, 18, 19),
+              decoration: BoxDecoration(
+                color: _homeCard,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: _homeBorder),
               ),
-              const SizedBox(height: 10),
-              Text(
-                'O Descarte Inteligente aproxima tecnologia e sustentabilidade para ajudar a população de São Carlos a identificar resíduos, entender como descartá-los e encontrar pontos de coleta.',
-                style: TextStyle(color: _muted, fontSize: 13, height: 1.65),
+              child: Row(
+                children: [
+                  Container(
+                    width: 54,
+                    height: 54,
+                    decoration: BoxDecoration(
+                      color: _homeCardAccent,
+                      borderRadius: BorderRadius.circular(17),
+                    ),
+                    child: Icon(Icons.eco_rounded, color: _homeGreen, size: 29),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Descarte Inteligente',
+                          style: TextStyle(
+                            color: _text,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Tecnologia e sustentabilidade em São Carlos - SP',
+                          style: TextStyle(
+                            color: _muted,
+                            fontSize: 11.5,
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 28),
-              _buildAboutSectionHeading('Tudo em um só lugar', 'RECURSOS'),
-              const SizedBox(height: 13),
-              _buildAboutFeature(
-                icon: Icons.search_rounded,
-                accent: _cyan,
-                title: 'Consulta de materiais',
-                description:
-                    'Pesquise resíduos e encontre informações sobre separação, preparo e descarte.',
-                tag: 'IDENTIFIQUE',
-              ),
-              const SizedBox(height: 10),
-              _buildAboutFeature(
-                icon: Icons.auto_awesome_rounded,
+            ),
+            const SizedBox(height: 25),
+            _buildAboutGroupTitle('PROJETO'),
+            _buildAboutSettingsGroup([
+              _buildAboutExpansion(
+                icon: Icons.info_outline_rounded,
+                title: 'Sobre o aplicativo',
+                subtitle: 'Objetivo e proposta',
                 accent: _homeGreen,
-                title: 'Assistente com IA',
-                description:
-                    'Converse, tire dúvidas e receba orientações sobre o descarte correto.',
-                tag: 'TIRE DÚVIDAS',
+                children: [
+                  _buildAboutInfoBox(
+                    'O Descarte Inteligente foi desenvolvido para auxiliar a população de São Carlos na identificação de resíduos, na orientação sobre o descarte correto e na localização de pontos de coleta.',
+                  ),
+                ],
               ),
-              const SizedBox(height: 10),
-              _buildAboutFeature(
-                icon: Icons.location_on_rounded,
+              _buildAboutExpansion(
+                icon: Icons.account_tree_outlined,
+                title: 'Como funciona',
+                subtitle: 'Da identificação ao descarte',
+                accent: _cyan,
+                children: [
+                  _buildAboutDetailBox(
+                    icon: Icons.search_rounded,
+                    title: '1. Identifique',
+                    description: 'Pesquise o material que deseja descartar.',
+                    accent: _cyan,
+                  ),
+                  _buildAboutDetailBox(
+                    icon: Icons.auto_awesome_rounded,
+                    title: '2. Receba orientação',
+                    description: 'Consulte as recomendações para separar e descartar o resíduo.',
+                    accent: _homeGreen,
+                  ),
+                  _buildAboutDetailBox(
+                    icon: Icons.location_on_outlined,
+                    title: '3. Encontre um ponto',
+                    description: 'Veja os locais de coleta cadastrados no mapa.',
+                    accent: const Color(0xFFB8A0FF),
+                  ),
+                ],
+              ),
+            ]),
+            const SizedBox(height: 22),
+            _buildAboutGroupTitle('RECURSOS'),
+            _buildAboutSettingsGroup([
+              _buildAboutExpansion(
+                icon: Icons.search_rounded,
+                title: 'Identificação de resíduos',
+                subtitle: 'Consulta de materiais e orientações',
+                accent: _cyan,
+                children: [
+                  _buildAboutInfoBox(
+                    'Consulte os materiais disponíveis, confira sua categoria e veja orientações para o preparo e a destinação adequada.',
+                  ),
+                ],
+              ),
+              _buildAboutExpansion(
+                icon: Icons.chat_bubble_outline_rounded,
+                title: 'Assistente ecológico',
+                subtitle: 'Dúvidas sobre descarte',
+                accent: _homeGreen,
+                children: [
+                  _buildAboutInfoBox(
+                    'O assistente utiliza inteligência artificial para responder dúvidas sobre resíduos e orientar o descarte com base nas informações disponíveis no sistema.',
+                  ),
+                ],
+              ),
+              _buildAboutExpansion(
+                icon: Icons.map_outlined,
+                title: 'Pontos de coleta',
+                subtitle: 'Mapa e localização',
                 accent: const Color(0xFFB8A0FF),
-                title: 'Mapa de pontos de coleta',
-                description:
-                    'Localize pontos cadastrados e consulte informações dos locais.',
-                tag: 'ENCONTRE',
+                children: [
+                  _buildAboutInfoBox(
+                    'Consulte os pontos de coleta cadastrados e suas informações. A disponibilidade de recebimento pode variar conforme o local e o tipo de material.',
+                  ),
+                ],
               ),
-              const SizedBox(height: 28),
-              _buildAboutSectionHeading(
-                'Do material ao destino correto',
-                'COMO FUNCIONA',
+            ]),
+            const SizedBox(height: 22),
+            _buildAboutGroupTitle('TECNOLOGIAS'),
+            _buildAboutSettingsGroup([
+              _buildAboutExpansion(
+                icon: Icons.phone_android_rounded,
+                title: 'Aplicativo mobile',
+                subtitle: 'Flutter e Dart',
+                accent: _cyan,
+                children: [
+                  _buildAboutTechnologyBox(
+                    'Flutter',
+                    'Framework utilizado na construção da interface do aplicativo.',
+                    Icons.flutter_dash_rounded,
+                  ),
+                  _buildAboutTechnologyBox(
+                    'Dart',
+                    'Linguagem de programação utilizada no desenvolvimento mobile.',
+                    Icons.code_rounded,
+                  ),
+                ],
               ),
-              const SizedBox(height: 13),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(17, 19, 17, 19),
-                decoration: BoxDecoration(
-                  color: _surface,
-                  borderRadius: BorderRadius.circular(23),
-                  border: Border.all(color: _border),
-                ),
-                child: Column(
-                  children: [
-                    _buildAboutStep(
-                      '01',
-                      Icons.manage_search_rounded,
-                      'Encontre o material',
-                      'Pesquise o resíduo que você deseja descartar.',
-                      _cyan,
+              _buildAboutExpansion(
+                icon: Icons.dns_outlined,
+                title: 'Backend e dados',
+                subtitle: 'Python, FastAPI e PostgreSQL',
+                accent: _homeGreen,
+                children: [
+                  _buildAboutTechnologyBox(
+                    'Python',
+                    'Linguagem utilizada na implementação dos serviços do backend e recursos de IA.',
+                    Icons.code_rounded,
+                  ),
+                  _buildAboutTechnologyBox(
+                    'FastAPI',
+                    'Framework utilizado para disponibilizar a API e integrar o aplicativo aos serviços.',
+                    Icons.api_rounded,
+                  ),
+                  _buildAboutTechnologyBox(
+                    'PostgreSQL',
+                    'Banco de dados relacional utilizado para armazenar os materiais e pontos de coleta.',
+                    Icons.storage_rounded,
+                  ),
+                ],
+              ),
+              _buildAboutExpansion(
+                icon: Icons.psychology_outlined,
+                title: 'Inteligência artificial',
+                subtitle: 'Assistente e orientação',
+                accent: const Color(0xFFB8A0FF),
+                children: [
+                  _buildAboutTechnologyBox(
+                    'IA generativa',
+                    'Utilizada no assistente para interpretar perguntas e elaborar orientações sobre descarte.',
+                    Icons.auto_awesome_rounded,
+                  ),
+                ],
+              ),
+            ]),
+            const SizedBox(height: 22),
+            _buildAboutGroupTitle('INFORMAÇÕES'),
+            _buildAboutSettingsGroup([
+              _buildAboutExpansion(
+                icon: Icons.location_city_outlined,
+                title: 'Área de abrangência',
+                subtitle: 'São Carlos - São Paulo',
+                accent: _homeGreen,
+                children: [
+                  _buildAboutInfoBox(
+                    'O projeto tem como foco auxiliar a população de São Carlos - SP. Os pontos apresentados são aqueles cadastrados na base de dados do aplicativo.',
+                  ),
+                ],
+              ),
+              _buildAboutExpansion(
+                icon: Icons.verified_outlined,
+                title: 'Observações',
+                subtitle: 'Sobre os dados apresentados',
+                accent: _cyan,
+                children: [
+                  _buildAboutInfoBox(
+                    'As informações sobre os pontos de coleta dependem dos dados cadastrados. Antes de se deslocar, confirme se o estabelecimento recebe o material desejado.',
+                  ),
+                ],
+              ),
+            ]),
+            const SizedBox(height: 25),
+            Center(
+              child: Column(
+                children: [
+                  Icon(Icons.eco_rounded, color: _homeGreen, size: 22),
+                  const SizedBox(height: 7),
+                  Text(
+                    'Descarte Inteligente',
+                    style: TextStyle(
+                      color: _text,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
                     ),
-                    _buildAboutStepConnector(),
-                    _buildAboutStep(
-                      '02',
-                      Icons.lightbulb_outline_rounded,
-                      'Saiba como descartar',
-                      'Veja orientações para separar e preparar o material.',
-                      _homeGreen,
-                    ),
-                    _buildAboutStepConnector(),
-                    _buildAboutStep(
-                      '03',
-                      Icons.map_outlined,
-                      'Encontre onde levar',
-                      'Consulte os pontos de coleta disponíveis no mapa.',
-                      const Color(0xFFB8A0FF),
-                    ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Pequenas atitudes fazem a diferença.',
+                    style: TextStyle(color: _muted, fontSize: 10.5),
+                  ),
+                ],
               ),
-              const SizedBox(height: 28),
-              _buildAboutSectionHeading('Tecnologia a serviço do ambiente', 'DESENVOLVIMENTO'),
-              const SizedBox(height: 10),
-              Text(
-                'O projeto reúne ferramentas de desenvolvimento mobile, serviços de backend, banco de dados e inteligência artificial.',
-                style: TextStyle(color: _muted, fontSize: 12.5, height: 1.55),
-              ),
-              const SizedBox(height: 13),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(17),
-                decoration: BoxDecoration(
-                  color: _surface,
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: _border),
-                ),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 9,
-                  children: [
-                    _buildTechChip('Flutter'),
-                    _buildTechChip('Dart'),
-                    _buildTechChip('Python'),
-                    _buildTechChip('FastAPI'),
-                    _buildTechChip('PostgreSQL'),
-                    _buildTechChip('Inteligência artificial'),
-                    _buildTechChip('Geolocalização'),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 22),
-              _buildAboutNotice(),
-              const SizedBox(height: 25),
-              Center(
-                child: Column(
-                  children: [
-                    Icon(Icons.eco_rounded, color: _homeGreen, size: 23),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Cada escolha faz diferença.',
-                      style: TextStyle(
-                        color: _text,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      'Descarte Inteligente  •  São Carlos - SP',
-                      style: TextStyle(
-                        color: _muted,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildAboutHero() {
+  Widget _buildAboutGroupTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 3, bottom: 8),
+      child: Text(
+        title,
+        style: TextStyle(
+          color: _muted,
+          fontSize: 10,
+          letterSpacing: 1.1,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAboutSettingsGroup(List<Widget> children) {
+    return Container(
+      decoration: BoxDecoration(
+        color: _surface,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: _border),
+      ),
+      child: Column(children: children),
+    );
+  }
+
+  Widget _buildAboutExpansion({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required Color accent,
+    required List<Widget> children,
+  }) {
+    return Theme(
+      data: Theme.of(context).copyWith(
+        dividerColor: Colors.transparent,
+        splashColor: accent.withValues(alpha: 0.06),
+        highlightColor: Colors.transparent,
+      ),
+      child: ExpansionTile(
+        tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+        childrenPadding: const EdgeInsets.fromLTRB(13, 0, 13, 13),
+        leading: Container(
+          width: 37,
+          height: 37,
+          decoration: BoxDecoration(
+            color: accent.withValues(alpha: 0.13),
+            borderRadius: BorderRadius.circular(11),
+          ),
+          child: Icon(icon, color: accent, size: 20),
+        ),
+        title: Text(
+          title,
+          style: TextStyle(
+            color: _text,
+            fontSize: 12.5,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: TextStyle(color: _muted, fontSize: 10.5),
+        ),
+        iconColor: _muted,
+        collapsedIconColor: _muted,
+        children: children,
+      ),
+    );
+  }
+
+  Widget _buildAboutInfoBox(String description) {
     return Container(
       width: double.infinity,
-      clipBehavior: Clip.antiAlias,
+      padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
         color: _homeCard,
-        borderRadius: BorderRadius.circular(27),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _homeBorder),
       ),
-      child: Stack(
+      child: Text(
+        description,
+        style: TextStyle(color: _muted, fontSize: 11.5, height: 1.55),
+      ),
+    );
+  }
+
+  Widget _buildAboutDetailBox({
+    required IconData icon,
+    required String title,
+    required String description,
+    required Color accent,
+  }) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 7),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: _homeCard,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: _homeBorder),
+      ),
+      child: Row(
         children: [
-          Positioned(
-            right: -35,
-            top: -34,
-            child: Container(
-              width: 190,
-              height: 190,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _homeGreen.withValues(alpha: 0.07),
-              ),
-            ),
-          ),
-          Positioned(
-            right: 19,
-            bottom: 13,
-            child: Icon(
-              Icons.eco_rounded,
-              size: 105,
-              color: _homeGreen.withValues(alpha: 0.12),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(21, 22, 21, 24),
+          Icon(icon, color: accent, size: 19),
+          const SizedBox(width: 10),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                  decoration: BoxDecoration(
-                    color: _homeCardAccent,
-                    borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: _homeBorder),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.eco_rounded, color: _homeGreen, size: 14),
-                      const SizedBox(width: 6),
-                      Text(
-                        'SUSTENTABILIDADE + TECNOLOGIA',
-                        style: TextStyle(
-                          color: _homeGreen,
-                          fontSize: 9,
-                          letterSpacing: 0.75,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 25),
                 Text(
-                  'Descarte\nInteligente',
-                  style: TextStyle(
-                    color: _text,
-                    fontSize: 32,
-                    height: 1.02,
-                    letterSpacing: -1.1,
-                    fontWeight: FontWeight.w900,
-                  ),
+                  title,
+                  style: TextStyle(color: _text, fontSize: 11.5, fontWeight: FontWeight.w800),
                 ),
-                const SizedBox(height: 12),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 245),
-                  child: Text(
-                    'Informação e tecnologia para transformar a maneira como cuidamos dos nossos resíduos.',
-                    style: TextStyle(color: _muted, fontSize: 12.5, height: 1.55),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  children: [
-                    Icon(Icons.location_on_rounded, color: _homeGreen, size: 16),
-                    const SizedBox(width: 5),
-                    Text(
-                      'SÃO CARLOS • SP',
-                      style: TextStyle(
-                        color: _homeGreen,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: 3),
+                Text(
+                  description,
+                  style: TextStyle(color: _muted, fontSize: 10.5, height: 1.4),
                 ),
               ],
             ),
@@ -598,205 +707,44 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
-  Widget _buildAboutSectionHeading(String title, String eyebrow) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          eyebrow,
-          style: TextStyle(
-            color: _homeGreen,
-            fontSize: 9,
-            letterSpacing: 1.25,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-        const SizedBox(height: 5),
-        Text(
-          title,
-          style: TextStyle(
-            color: _text,
-            fontSize: 18,
-            height: 1.2,
-            letterSpacing: -0.4,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildAboutFeature({
-    required IconData icon,
-    required Color accent,
-    required String title,
-    required String description,
-    required String tag,
-  }) {
+  Widget _buildAboutTechnologyBox(
+    String name,
+    String description,
+    IconData icon,
+  ) {
     return Container(
-      padding: const EdgeInsets.all(15),
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
       decoration: BoxDecoration(
-        color: _surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _border),
+        color: _homeCard,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: _homeBorder),
       ),
       child: Row(
         children: [
           Container(
-            width: 49,
-            height: 49,
+            width: 34,
+            height: 34,
             decoration: BoxDecoration(
-              color: accent.withValues(alpha: 0.13),
-              borderRadius: BorderRadius.circular(16),
+              color: _homeCardAccent,
+              borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(icon, color: accent, size: 24),
+            child: Icon(icon, color: _homeGreen, size: 18),
           ),
-          const SizedBox(width: 13),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  tag,
-                  style: TextStyle(
-                    color: accent,
-                    fontSize: 8,
-                    letterSpacing: 1,
-                    fontWeight: FontWeight.w900,
-                  ),
+                  name,
+                  style: TextStyle(color: _text, fontSize: 11.5, fontWeight: FontWeight.w900),
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  title,
-                  style: TextStyle(
-                    color: _text,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
                   description,
-                  style: TextStyle(color: _muted, fontSize: 11.5, height: 1.45),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAboutStep(
-    String number,
-    IconData icon,
-    String title,
-    String description,
-    Color accent,
-  ) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 39,
-          height: 39,
-          decoration: BoxDecoration(
-            color: accent.withValues(alpha: 0.13),
-            borderRadius: BorderRadius.circular(13),
-          ),
-          child: Icon(icon, color: accent, size: 20),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 1),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '$number  $title',
-                  style: TextStyle(
-                    color: _text,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: TextStyle(color: _muted, fontSize: 11.5, height: 1.45),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildAboutStepConnector() {
-    return Padding(
-      padding: const EdgeInsets.only(left: 19, top: 7, bottom: 7),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: Container(
-          width: 1.5,
-          height: 19,
-          color: _border,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTechChip(String label) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
-      decoration: BoxDecoration(
-        color: _homeCardAccent,
-        borderRadius: BorderRadius.circular(11),
-        border: Border.all(color: _homeBorder),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: _homeGreen,
-          fontSize: 10.5,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAboutNotice() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(17),
-      decoration: BoxDecoration(
-        color: _homeCardAccent,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _homeBorder),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.info_outline_rounded, color: _homeGreen, size: 21),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Sobre as informações',
-                  style: TextStyle(
-                    color: _homeGreen,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'O aplicativo tem como foco orientar a identificação e o descarte de resíduos em São Carlos - SP. Os pontos exibidos dependem dos dados cadastrados. Antes de se deslocar, confirme se o local recebe o material desejado.',
-                  style: TextStyle(color: _text, fontSize: 11.5, height: 1.55),
+                  style: TextStyle(color: _muted, fontSize: 10.5, height: 1.4),
                 ),
               ],
             ),
