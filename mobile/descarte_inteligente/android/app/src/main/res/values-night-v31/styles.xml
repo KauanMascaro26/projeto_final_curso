@@ -2,9 +2,7 @@
 <resources>
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowSplashScreenBackground">#F5FAF7</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_tree</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#F5FAF7</item>
-        <item name="android:windowSplashScreenAnimationDuration">300</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_transparent</item>
     </style>
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">#F5FAF7</item>
