@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
-import 'screens/home/home_screen.dart';
+import 'screens/splash/splash_screen.dart';
 
 void main() {
   runApp(const DescarteInteligenteApp());
@@ -16,7 +16,7 @@ class DescarteInteligenteApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Descarte Inteligente',
       theme: AppTheme.light,
-      home: const HomeScreen(),
+      home: const SplashScreen(),
     );
   }
 }
