@@ -312,6 +312,24 @@ def chat_with_disposal_assistant(request: ChatRequest):
             detail="Não foi possível consultar os dados de descarte agora.",
         ) from exc
 
+    current_match = _match_waste(
+        message,
+        sorted(
+            context["residuos_cadastrados"],
+            key=lambda item: len(_normalize_waste_name(item["nome"])),
+            reverse=True,
+        ),
+    )
+    logger.info(
+        "Diagnóstico chat: mensagem=%r historico=%s correspondencia_atual=%s "
+        "residuo_final=%s residuo_id=%s",
+        message,
+        len(request.history),
+        current_match["nome"] if current_match else None,
+        matched_waste["nome"] if matched_waste else None,
+        matched_waste["id"] if matched_waste else None,
+    )
+
     normalized_message = _normalize(message)
     message_words = set(normalized_message.split())
     location_terms = {"local", "ponto", "perto", "proximo", "onde", "levar", "lugar"}
