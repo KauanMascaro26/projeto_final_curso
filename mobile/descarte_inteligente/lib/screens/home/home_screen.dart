@@ -557,7 +557,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
                 const SizedBox(height: 25),
                 Text(
-                  'Descarte\\nInteligente',
+                  'Descarte\nInteligente',
                   style: TextStyle(
                     color: _text,
                     fontSize: 32,
