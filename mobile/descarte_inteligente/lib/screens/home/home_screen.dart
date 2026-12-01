@@ -346,44 +346,127 @@ class _HomeScreenState extends State<HomeScreen>
           padding: const EdgeInsets.fromLTRB(18, 8, 18, 30),
           children: [
             Container(
-              padding: const EdgeInsets.fromLTRB(18, 19, 18, 19),
+              width: double.infinity,
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: _homeCard,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(23),
                 border: Border.all(color: _homeBorder),
               ),
-              child: Row(
+              child: Stack(
                 children: [
-                  Container(
-                    width: 54,
-                    height: 54,
-                    decoration: BoxDecoration(
-                      color: _homeCardAccent,
-                      borderRadius: BorderRadius.circular(17),
+                  Positioned(
+                    right: -27,
+                    top: -38,
+                    child: Container(
+                      width: 160,
+                      height: 160,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _homeGreen.withValues(alpha: 0.07),
+                      ),
                     ),
-                    child: Icon(Icons.eco_rounded, color: _homeGreen, size: 29),
                   ),
-                  const SizedBox(width: 14),
-                  Expanded(
+                  Positioned(
+                    right: 12,
+                    bottom: -18,
+                    child: Icon(
+                      Icons.eco_rounded,
+                      size: 112,
+                      color: _homeGreen.withValues(alpha: 0.09),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Descarte Inteligente',
-                          style: TextStyle(
-                            color: _text,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w900,
-                          ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 58,
+                              height: 58,
+                              decoration: BoxDecoration(
+                                color: _homeCardAccent,
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(color: _homeBorder),
+                              ),
+                              child: Icon(
+                                Icons.eco_rounded,
+                                color: _homeGreen,
+                                size: 31,
+                              ),
+                            ),
+                            const SizedBox(width: 13),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'DESCARTE INTELIGENTE',
+                                    style: TextStyle(
+                                      color: _homeGreen,
+                                      fontSize: 9,
+                                      letterSpacing: 1.05,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 5),
+                                  Text(
+                                    'Sobre o projeto',
+                                    style: TextStyle(
+                                      color: _text,
+                                      fontSize: 19,
+                                      letterSpacing: -0.45,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 17),
+                        Container(height: 1, color: _homeBorder),
+                        const SizedBox(height: 14),
                         Text(
-                          'Tecnologia e sustentabilidade em São Carlos - SP',
+                          'Tecnologia e sustentabilidade para orientar o descarte correto de resíduos.',
                           style: TextStyle(
                             color: _muted,
-                            fontSize: 11.5,
-                            height: 1.4,
+                            fontSize: 12,
+                            height: 1.55,
                           ),
+                        ),
+                        const SizedBox(height: 14),
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.location_on_rounded,
+                              color: _homeGreen,
+                              size: 15,
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              'SÃO CARLOS - SP',
+                              style: TextStyle(
+                                color: _homeGreen,
+                                fontSize: 9.5,
+                                letterSpacing: 0.8,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const Spacer(),
+                            Text(
+                              'INFORMAÇÕES DO APP',
+                              style: TextStyle(
+                                color: _muted,
+                                fontSize: 8,
+                                letterSpacing: 0.65,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
