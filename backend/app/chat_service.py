@@ -320,8 +320,8 @@ def chat_with_disposal_assistant(request: ChatRequest):
             reverse=True,
         ),
     )
-    logger.info(
-        "Diagnóstico chat: mensagem=%r historico=%s correspondencia_atual=%s "
+    logger.warning(
+        "DIAGNOSTICO_CHAT: mensagem=%r historico=%s correspondencia_atual=%s "
         "residuo_final=%s residuo_id=%s",
         message,
         len(request.history),
