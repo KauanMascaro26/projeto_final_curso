@@ -110,21 +110,37 @@ def _match_waste(candidate: str, ordered_wastes: list[dict]) -> dict | None:
         "televisor": {"tv", "televisao", "eletronico", "eletroeletronico"},
         "celular": {"eletronico", "eletroeletronico"},
         "smartphone": {"celular", "eletronico", "eletroeletronico"},
+        "bateria": {"eletronico", "eletroeletronico"},
+        "baterias": {"eletronico", "eletroeletronico"},
         "notebook": {"computador", "eletronico", "eletroeletronico"},
         "computador": {"notebook", "eletronico", "eletroeletronico"},
         # Pilhas comuns e baterias de celular não são equivalentes.
         "papelao": {"papel"},
         "oleo": {"cozinha"},
     }
-    generic_tokens = {"garrafa", "residuo", "material", "descarte", "descartar"}
+    # Palavras funcionais não podem determinar o tipo de resíduo.
+    # Ex.: "bateria de um celular" não deve casar com "óleo DE cozinha USADO".
+    generic_tokens = {
+        "garrafa", "residuo", "material", "descarte", "descartar",
+        "como", "para", "com", "sem", "sobre", "de", "do", "da",
+        "dos", "das", "em", "no", "na", "nos", "nas", "um", "uma",
+        "uns", "umas", "o", "a", "os", "as", "e", "que", "qual",
+        "quais", "onde", "usado", "usada",
+    }
     expanded_tokens = set(candidate_normalized.split())
     for token in tuple(expanded_tokens):
         expanded_tokens.update(aliases.get(token, set()))
-    distinctive_tokens = expanded_tokens - generic_tokens
+    distinctive_tokens = {
+        token for token in expanded_tokens
+        if token not in generic_tokens and len(token) >= 4
+    }
 
     scored_wastes = []
     for waste in ordered_wastes:
-        waste_tokens = set(_normalize_waste_name(waste["nome"]).split())
+        waste_tokens = {
+            token for token in _normalize_waste_name(waste["nome"]).split()
+            if token not in generic_tokens and len(token) >= 4
+        }
         overlap = distinctive_tokens.intersection(waste_tokens)
         if overlap:
             scored_wastes.append((len(overlap), waste))
